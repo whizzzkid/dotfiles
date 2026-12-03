@@ -22,11 +22,13 @@ if [ "${arch_name}" = "x86_64" ]; then
 fi
 
 # User configuration
-export EDITOR="nano"
-export IDE="cursor"
+export EDITOR="zed"
+export IDE="zed"
 export VISUAL="code"
 export CPATH=$(xcrun --show-sdk-path)/usr/include
 export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export GITC="$HOME/gitc"
+export WK_SKILLS_HOME="$GITC/skills"
 export CAFFE_ROOT="$GITC/caffe/"
 export COMMITTER_AUTO_FIX=true
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -39,7 +41,8 @@ export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export QMK_HOME="$HOME/.qmk"
 export TF_DIFF_COMMAND="kdiff3 %1 %2"
-export GITC="$HOME/gitc"
+
+export SSH_AUTH_SOCK=~/.1password/agent.sock
 export VSCODE_GALLERY_SERVICE_URL='https://marketplace.visualstudio.com/_apis/public/gallery'
 export VSCODE_GALLERY_CACHE_URL='https://vscode.blob.core.windows.net/gallery/index'
 export VSCODE_GALLERY_ITEM_URL='https://marketplace.visualstudio.com/items'
@@ -77,6 +80,7 @@ alias makeinstall="make -j $(($(sysctl -n hw.physicalcpu) + 1)); sudo make insta
 alias vs="code"
 alias clone="git clone "
 alias gc="git switch -c "
+alias quar="/usr/bin/xattr -r -d com.apple.quarantine"
 mcd() {
     mkdir -p "$1"
     cd "$1" || return
@@ -129,7 +133,7 @@ done
 
 #Defining new $PATH
 export PATH=$(join_by : "${CLEAN_DIRS[@]}")
-export CURRENT_SHELL=$(ps -o comm= $$ | sed 's/[^a-zA-Z0-9]//g')
+export CURRENT_SHELL=$(ps -o comm= $$ | sed 's:.*[-/]::')
 
 SOURCE_DIRS=(
 	"$HOME/google-cloud-sdk/path.${CURRENT_SHELL}.inc"
